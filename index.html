@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Old TTS Fun</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background-color: #000000; /* Dark black background */
+      color: #fff;
+      font-family: monospace;
+      overflow: hidden;
+    }
+    button {
+      padding: 20px 40px;
+      font-size: 2rem;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      background-color: #222;
+      color: #fff;
+      transition: all 0.3s ease;
+    }
+    button:hover {
+      background-color: #555;
+    }
+    #smiles {
+      margin-top: 20px;
+      font-size: 2rem;
+      white-space: pre-wrap;
+      text-align: center;
+      line-height: 1.2;
+    }
+  </style>
+</head>
+<body>
+  <button id="playBtn">Play</button>
+  <div id="smiles"></div>
+
+  <script>
+    const button = document.getElementById('playBtn');
+    const smilesDiv = document.getElementById('smiles');
+
+    button.addEventListener('click', async () => {
+      // Change background to red
+      document.body.style.backgroundColor = 'red';
+
+      // Text-to-Speech
+      const utterance = new SpeechSynthesisUtterance('hahaha');
+      utterance.rate = 1.2; // speed
+      utterance.pitch = 1.5; // fun effect
+      speechSynthesis.speak(utterance);
+
+      // Wait 1 second
+      await new Promise(resolve => setTimeout(resolve, 1000));
+
+      // Generate lots of smile faces
+      let smiles = '';
+      for (let i = 0; i < 500; i++) {
+        smiles += '😊';
+        if (i % 50 === 0) smiles += '\n'; // new line every 50
+      }
+      smilesDiv.textContent = smiles;
+    });
+  </script>
+</body>
+</html>
